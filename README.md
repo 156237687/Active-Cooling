@@ -12,73 +12,73 @@ Many problems in physics and computing come down to finding a system's **ground 
 
 ![The four steps of a cooling cycle](figures/active_cooling_diagram.png)
 
-Measuring and resetting the fridge is what removes the energy for good. Each cycle can only take out a limited amount, so the process repeats, here up to 1,000 times.
+First, we couple the system with the low-energy fridge, allowing energy to flow from the system to the fridge. Then, after decoupling, we measure and reset the fridge to its simple ground state, removing excess energy for good from the overall system-fridge environment. Each cycle can only decrease the energy by a limited aoutn, so we iterate.
 
 ### Key terms
 
 | Term                       | Meaning                                                                                                                                   |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **System**                 | What we want to cool: a ring of 4 quantum spins, which act like tiny magnets.                                                             |
-| **Fridge**                 | 1 to 4 extra qubits that absorb energy and are reset every cycle.                                                                         |
-| **Ground state**           | The system's lowest-energy state, and the goal.                                                                                           |
-| **Ising model**            | A standard model of magnetism. Neighboring spins prefer to align (strength $J$), and an outside field pulls on every spin (strength $b$). |
-| **Classical model**        | The field points along the same axis as the spins' alignment (z).                                                                         |
-| **Transverse-field model** | The field points sideways (x or y), so it competes with the alignment. This is the harder, more quantum case.                             |
-| **Success**                | The system has at least a 95% probability of being in its ground state.                                                                   |
+| **System**                 | What we want to cool: a ring of 4 quantum spins (Ising model).                                                             |
+| **Fridge**                 | 1 to 4 ancillary qubits that are independent on non-interacting; they intake energy  fro the systemand are reset every cycle.              |
+| **Ground state**           | A system's lowest-energy state, the goal.                                                                                           |
+| **Ising model**            | A model of magnetism, where neighboring spins prefer to align (with strength $J$), while an outside magnetic field also pulls on every spin (with strength $b$). |
+| **Classical model**        | The field points along the same direction as the spins' alignment (z in our case).                                                                         |
+| **Transverse-field model** | The field points sideways (x or y), competing with the alignment of the spins (this is the more complex, harder case).                            |
+| **Success**                | We define it to be when the system has at least a 95% probability of being observed in its ground state.                                                                   |
 
 ## Results
 
-**How to read the plots:** we ran 10,000 trials for each setup, each starting from a random state. Every line shows the **fraction of trials not yet cooled** after a given number of cycles. **Lines that drop faster are better**, and a line that levels off means some trials got stuck.
+We ran 10,000 trials for each setup, each starting from a random state. Every line shows the **fraction of trials not yet cooled** (aka failure rate) after a given number of cycles (x-axis). Lines that decay faster thus indicate more rapid convergence to the ground state, and a line that levels off means some trials got stuck and could not reach the ground state after some amount of trials..
 
-### 1. How big does the fridge need to be?
+### 1. How does Fridge Size Impact Performance?
 
 ![Failure rate for each fridge size in the classical model](figures/classical_fridge_size.png)
 
 _Dashed lines are exponential fits._
 
-- **1 qubit isn't enough.** About 80% of trials failed.
-- **2 and 3 qubits perform almost the same.** They nearly always work, typically within about 120 cycles.
-- **4 qubits, as large as the system, is far faster.** Half of the trials finished within 16 cycles, and failures dropped faster than the exponential fit.
+- **1 qubit is insufficient.** About 80% of trials failed, and could not reach the ground state within 1000 cycles of the algorithm.
+- **2 and 3 qubits perform almost the same.** They nearly always work, typically within about 120 cycles, and follow tightly with their exponential fits.
+- **4 qubits, as large as the system, is very efficient.** Half of the trials finished within 16 cycles, and the failure rate dropped even faster than the exponential fit.
 
-Stronger alignment between neighbors ($J$) makes cooling slower, because the system can settle with every spin pointing the wrong way:
+Stronger alignment between neighbors ($J$) makes cooling slower, because the system can settle with every spin pointing the wrong way, which will be more and more similar in energy to the ground state as $J$ increases more relative to $b$. From there, it takes $4J-2b$ energy to flip one spin to the desired alignment (as per the classical Ising model):
 
-![Failure rate for different values of J](figures/classical_neighbor_strength.png)
+![Failure rate for different values of J](figures/classical_coupling_strength.png)
 
-### 2. Does it work on harder models?
+### 2. Transverse-Field Ising Model
 
-With a sideways field along **y**, cooling still works, but it's slower and depends more on the fridge size:
+With the transverse field along the **y** direction, the cooling scheme still works, but it's slower and more dependent on the fridge size:
 
 ![Failure rate for each fridge size with a y-field](figures/yfield_fridge_size.png)
 
-With a field along **x**, something different happens. On the left, only about half of the trials reach the ground state, however large the fridge is. On the right, we also accept the second-lowest energy level, and nearly every trial with 2 or more fridge qubits succeeds:
+With the transverse field along the  **x** direction, we observe something interesting. On the left, we see that only about half of the trials reach the ground state, regardless of fridge size. On the right, we also accept the second-lowest energy level as a success, and observe that nearly every trial with 2 or more fridge qubits succeeds:
 
 ![Failure rate for each fridge size with an x-field](figures/xfield_fridge_size.png)
 
 ### 3. Why does it get stuck, and can it be fixed?
 
-The x-field model has a symmetry that splits its states into two groups. The ground state is in one, and the second-lowest level is in the other. The original way of connecting the fridge **can't move the system between groups**, so a trial that ends up in the wrong group can only cool to the second-lowest level. Random starting states split about evenly, which gives the 50% limit.
+The x-field model has a symmetry with the system + fridge + coupling Hamiltonian that splits its states into two groups. The ground state is in one, and the second-lowest level is in the other. The original way of coupling the system and fridge can't move the system between groups, so a state that starts in one can't end up in the other. About 50% land in both (we use random initial states), so about half of the trials can only ever cool to the second-lowest energy level.
 
-Connecting the fridge through a different operator breaks that restriction, and nearly every trial then reaches the ground state:
+Coupling the fridge with a different operator, however breaks that restriction, and we recover that nearly every trial can now reach the true ground state with sufficient fridge size:
 
 ![Failure rate for three ways of coupling the fridge](figures/coupling_fix.png)
 
-So the limit came from how the fridge was connected, not from active cooling itself. We tested this with 2,000 trials per line, for one set of energies and a 4-qubit fridge.
+We observe that the 50% limit came from an issue with the fridge coupling scheme, and conclude that the coupling must be taken into consideration when running the algorithm.
 
-## What's in this repository
+## Repo Contents
 
-**The two notebooks**
+**Notebooks**
 
-- **[`1_cooling_simulation.ipynb`](1_cooling_simulation.ipynb): how does it work?** Builds the model, follows a single run, checks the simulation against the saved data, and explains the x-field result.
-- **[`2_results.ipynb`](2_results.ipynb): how well does it work?** Makes the figures and a summary table from the saved trials.
+- **[`1_Cooling_Sim.ipynb`](1_Cooling_Sim.ipynb): how does it work?** Builds the model, shows a single run as a demonstration, and explains the x-field result.
+- **[`2_Results.ipynb`](2_Results.ipynb): how well does it work?** Makes the figures and a summary table from saved trials.
 
 **Other files**
 
-- [`cooling.py`](cooling.py): the simulation code used by both notebooks
-- [`data/cycles.csv`](data/cycles.csv): cycles needed by every trial. Each column is a setup, and 1000 means the trial hit the limit
-- [`data/setups.csv`](data/setups.csv): the settings for each setup, and how confident we are in them
-- [`requirements.txt`](requirements.txt): the Python packages you need
+- [`cooling.py`](cooling.py): the simulation code used by both notebooks, with function definitions
+- [`data/cycles.csv`](data/cycles.csv): cycles needed by every trial, with each column as a separate setup. This is saved data from my running different setups, plotted, which was used in [`report/Active_Cooling_Paper.pdf`](report/Active_Cooling_Paper.pdf)
+- [`data/setups.csv`](data/setups.csv): the settings for each setup
+- [`requirements.txt`](requirements.txt): required Python packages
 
-## Run it
+## How to Run
 
 Download or clone this repository, then run these in its folder:
 
@@ -87,15 +87,10 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Both notebooks run in under a minute.
+## Future Directions
 
-## Limitations
-
-- **Small systems.** Everything here uses 4 system spins, because simulating more gets expensive quickly on a regular computer.
-- **Simulation only.** There's no hardware noise, and we check success using the exact ground state, which wouldn't be known in a real problem.
-- **Some settings are missing.** The original runs didn't record their settings. We recovered matching ones for 12 of the 19 setups, close ones for 4, and none for 3. The saved results themselves are unaffected.
-- **Fridge sizes may not be fully comparable.** The recovered settings suggest that some fridge sizes used different energies or evolution times, so not all of the differences come from size alone.
-- **The two x-field targets differ slightly.** The ground state target needs a 95% probability. The two-level target needs an overlap of 0.95 with one level, which is a probability of about 90%.
+- **Small systems.** Everything we test here is with 4 system spins, because simulating larger significant gets expensive quickly (grows exponentially) on a classical computer.
+- **Simulation only.** There's no hardware noise, and we check success using the exact ground state, which wouldn't be necessarily known in a real problem, and neither would be possible on an actual quantum computer.
 
 ## Reference
 
