@@ -73,6 +73,7 @@ We observe that the 50% limit came from an issue with the fridge coupling scheme
 
 **Other files**
 
+- [`report/Active_Cooling_Paper.pdf`](report/Active_Cooling_Paper.pdf): written report on the research
 - [`cooling.py`](cooling.py): the simulation code used by both notebooks, with function definitions
 - [`data/cycles.csv`](data/cycles.csv): cycles needed by every trial, with each column as a separate setup. This is saved data from my running different setups, plotted, which was used in [`report/Active_Cooling_Paper.pdf`](report/Active_Cooling_Paper.pdf)
 - [`data/setups.csv`](data/setups.csv): the settings for each setup
