@@ -5,7 +5,7 @@ classical_3q,classical (z-field),3,0.5,1,ground,0.3 each,"2, 1.8, 1.6",three_alt
 classical_4q,classical (z-field),4,0.5,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",default
 classical_4q_J0.75,classical (z-field),4,0.75,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",default
 classical_4q_J1,classical (z-field),4,1.0,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",default
-classical_4q_J1.5,classical (z-field),4,1.5,1,ground,0.3 each,"2, 1.8, 1.6, 1.5",four_alt
+classical_4q_J1.5,classical (z-field),4,1.5,1,ground,0.3 each,"2, 1.8, 1.6, 1.5",default
 yfield_1q,transverse (y-field),1,0.5,1,ground,0.5 each,1.9,one
 yfield_2q,transverse (y-field),2,0.5,1,ground,0.2 each,"0.4, 0.5",default
 yfield_3q,transverse (y-field),3,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6",three_alt

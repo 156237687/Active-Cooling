@@ -1,6 +1,7 @@
-"""Active cooling of a 4-spin Ising ring with a small, repeatedly reset "fridge".
+"""
+Active cooling of a 1-dimensional cyclic 4-spin Ising model
 
-Qubits are ordered fridge first, then system. See 1_cooling_simulation.ipynb for a walkthrough.
+Qubits are ordered fridge first, then system
 """
 import numpy as np
 import qutip as qt
@@ -13,28 +14,29 @@ COUPLING_ONE = {0: [0, 1, 2, 3]}
 COUPLING_DEFAULT = {0: [0, 1, 2], 1: [1, 2, 3], 2: [2, 3, 0], 3: [3, 0, 1]}
 COUPLING_THREE_ALT = {0: [0, 1, 2], 1: [1, 2, 3], 2: [1, 2, 3]}
 
+# Pauli matrices
 PAULI = {'x': qt.sigmax(), 'y': qt.sigmay(), 'z': qt.sigmaz()}
 
 
 def pauli_product(n_qubits, paulis):
-    """Tensor product with the given Paulis, e.g. {0: 'z', 1: 'z'}, and identity elsewhere."""
+    #Tensor product with the given Paulis, e.g. {0: 'z', 1: 'z'}, and identity elsewhere
     return qt.tensor([PAULI[paulis[i]] if i in paulis else qt.qeye(2) for i in range(n_qubits)])
 
 
 def system_hamiltonian(field='z', J=0.5, b=1.0):
-    """Ising ring: neighbors interact along z, with an external field along `field`."""
+    #Ising model (cyclic): neighbors interact along z, with an external field along `field` (x, y, or z)
     neighbors = sum(pauli_product(N_SYSTEM, {i: 'z', (i + 1) % N_SYSTEM: 'z'}) for i in range(N_SYSTEM))
     external = sum(pauli_product(N_SYSTEM, {i: field}) for i in range(N_SYSTEM))
     return -J * neighbors - b * external
 
 
 def fridge_hamiltonian(h):
-    """Independent fridge qubits. Exciting qubit i costs an energy of 2 * h[i]."""
+    #Fridge qubits, each simple and non-interacting, exciting qubit i costs 2 * h[i] energy
     return -sum(h[i] * pauli_product(len(h), {i: 'z'}) for i in range(len(h)))
 
 
 def coupling_hamiltonian(g, coupling):
-    """Lets energy move between the system and the fridge. g[i] is the strength for fridge qubit i."""
+    #Lets energy flow between system and fridge, with g[i] as the strength for fridge qubit i
     n = len(g) + N_SYSTEM
     return sum(g[i] * pauli_product(n, {i: 'x', n - 1 - j: 'x'}) for i in range(len(g)) for j in coupling[i])
 
@@ -51,10 +53,11 @@ def total_hamiltonian(g, h, field='z', J=0.5, b=1.0, coupling=None):
 
 
 def cycle_operators(H, time):
-    """One operator per fridge measurement outcome.
+    """
+    One operator per fridge measurement outcome.
 
     Every cycle starts with the fridge in its ground state, so a whole cycle (evolve, measure
-    the fridge, reset it) can be reduced to a set of operators acting on the system alone.
+    the fridge, reset) can be reduced to a set of operators acting on the system alone.
     """
     energies, states = np.linalg.eigh(H.full())
     U = (states * np.exp(-1j * energies * time)) @ states.conj().T
@@ -63,14 +66,14 @@ def cycle_operators(H, time):
 
 
 def random_states(n, rng):
-    """Random system states, one per column."""
+    #Generates random system states, normalized
     dim = 2 ** N_SYSTEM
     psi = rng.normal(size=(dim, n)) + 1j * rng.normal(size=(dim, n))
     return psi / np.linalg.norm(psi, axis=0)
 
 
 def cool_one_cycle(operators, psi, rng):
-    """Apply one cooling cycle to every state. Returns the new states and the measured outcomes."""
+    #One cycle of the active cooling scheme; returns the new states and the measured outcomes
     candidates = np.tensordot(operators, psi, axes=1)            # (outcome, system, trial)
     probabilities = (np.abs(candidates) ** 2).sum(axis=1)
     cumulative = probabilities.cumsum(axis=0)
@@ -81,7 +84,7 @@ def cool_one_cycle(operators, psi, rng):
 
 
 def reached_target(overlaps, target):
-    """`overlaps` holds |<energy level | state>|, lowest level first."""
+    #overlaps holds |<energy level | state>|, lowest level first.
     if target == 'ground':                 # at least 95% probability of the ground state
         return overlaps[0] ** 2 >= 0.95
     if target == 'lowest two':             # overlap (not probability) of 0.95 with either level
@@ -91,9 +94,10 @@ def reached_target(overlaps, target):
 
 def run_trials(n_trials, g, h, time, field='z', J=0.5, b=1.0, coupling=None,
                target='ground', max_cycles=MAX_CYCLES, seed=None):
-    """Cool random states. Returns the number of cycles each trial took.
+    """
+    Runs the trial multiple times starting from a random state each time, and returns the number of cycles each trial took
 
-    A value of max_cycles means the trial reached the limit, so it's counted as a failure.
+    A value of max_cycles means the trial reached the limit, counted as failure
     """
     rng = np.random.default_rng(seed)
     operators = cycle_operators(total_hamiltonian(g, h, field, J, b, coupling), time)
@@ -112,6 +116,6 @@ def run_trials(n_trials, g, h, time, field='z', J=0.5, b=1.0, coupling=None,
 
 
 def failure_rate(cycles, max_cycles=MAX_CYCLES):
-    """Fraction of trials still not cooled after 0, 1, ..., max_cycles - 1 cycles."""
+    #Fraction of trials still not cooled after 0, 1, ..., max_cycles - 1 cycles
     cycles = np.sort(np.asarray(cycles))
     return 1 - np.searchsorted(cycles, np.arange(max_cycles), side='right') / len(cycles)
