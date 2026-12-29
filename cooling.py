@@ -12,7 +12,7 @@ MAX_CYCLES = 1000
 # Which system spins each fridge qubit couples to
 COUPLING_ONE = {0: [0, 1, 2, 3]}
 COUPLING_DEFAULT = {0: [0, 1, 2], 1: [1, 2, 3], 2: [2, 3, 0], 3: [3, 0, 1]}
-COUPLING_THREE_ALT = {0: [0, 1, 2], 1: [1, 2, 3], 2: [1, 2, 3]}
+COUPLING_THREE_ALT = {0: [0, 1, 2], 1: [1, 2, 3], 2: [2, 3, 0]}
 
 # Pauli matrices
 PAULI = {'x': qt.sigmax(), 'y': qt.sigmay(), 'z': qt.sigmaz()}
