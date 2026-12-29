@@ -1,20 +1,20 @@
-setup,model,fridge_qubits,J,b,target,g,h,time,coupling,original_files
-classical_1q,classical (z-field),1,0.5,1,ground,0.2 each,1.6,99,one,1 qub 1
-classical_2q,classical (z-field),2,0.5,1,ground,0.3 each,"2, 1.5",99,default,2 qub 1b
-classical_3q,classical (z-field),3,0.5,1,ground,0.3 each,"2, 1.8, 1.6",199,three_alt,3 qub 1b
-classical_4q,classical (z-field),4,0.5,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",99,default,4 qub 1b
-classical_4q_J0.75,classical (z-field),4,0.75,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",99,default,4 qub 2 1b
-classical_4q_J1,classical (z-field),4,1.0,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",99,default,4 qub 2 2b
-classical_4q_J1.5,classical (z-field),4,1.5,1,ground,0.3 each,"2, 1.8, 1.6, 1.5",199,four_alt,4 qub 2 3
-yfield_1q,transverse (y-field),1,0.5,1,ground,0.5 each,1.9,199,one,1 qub sigmay
-yfield_2q,transverse (y-field),2,0.5,1,ground,0.2 each,"0.4, 0.5",199,default,2 qub sigmay
-yfield_3q,transverse (y-field),3,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6",199,three_alt,3 qub sigmay
-yfield_4q,transverse (y-field),4,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6, 0.3",199,default,4 qub sigmay
-xfield_1q,transverse (x-field),1,0.5,1,ground,0.2 each,0.4,199,one,1 qub sigmax + 1 qub sigmax a
-xfield_2q,transverse (x-field),2,0.5,1,ground,0.2 each,"0.4, 0.5",199,default,2 qub sigmax + 2 qub sigmax a
-xfield_3q,transverse (x-field),3,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6",199,three_alt,3 qub sigmax + 3 qub sigmax a
-xfield_4q,transverse (x-field),4,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6, 0.3",199,default,4 qub sigmax + 4 qub sigmax a + 4 qub sigmax b
-xfield_lowest_two_1q,transverse (x-field),1,0.5,1,lowest two,0.2 each,0.4,199,one,1 qub sigmax 2 + 1 qub sigmax 2a
-xfield_lowest_two_2q,transverse (x-field),2,0.5,1,lowest two,0.2 each,"0.4, 0.5",199,default,2 qub sigmax 2 + 2 qub sigmax 2a
-xfield_lowest_two_3q,transverse (x-field),3,0.5,1,lowest two,0.2 each,"0.4, 0.5, 0.6",199,three_alt,3 qub sigmax 2 + 3 qub sigmax 2a
-xfield_lowest_two_4q,transverse (x-field),4,0.5,1,lowest two,0.2 each,"0.4, 0.5, 0.6, 0.3",199,default,4 qub sigmax 2 + 4 qub sigmax 2a
+setup,model,fridge_qubits,J,b,target,g,h,coupling
+classical_1q,classical (z-field),1,0.5,1,ground,0.2 each,1.6,one
+classical_2q,classical (z-field),2,0.5,1,ground,0.3 each,"2, 1.5",default
+classical_3q,classical (z-field),3,0.5,1,ground,0.3 each,"2, 1.8, 1.6",three_alt
+classical_4q,classical (z-field),4,0.5,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",default
+classical_4q_J0.75,classical (z-field),4,0.75,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",default
+classical_4q_J1,classical (z-field),4,1.0,1,ground,0.3 each,"2, 1.5, 1.6, 1.8",default
+classical_4q_J1.5,classical (z-field),4,1.5,1,ground,0.3 each,"2, 1.8, 1.6, 1.5",four_alt
+yfield_1q,transverse (y-field),1,0.5,1,ground,0.5 each,1.9,one
+yfield_2q,transverse (y-field),2,0.5,1,ground,0.2 each,"0.4, 0.5",default
+yfield_3q,transverse (y-field),3,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6",three_alt
+yfield_4q,transverse (y-field),4,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6, 0.3",default
+xfield_1q,transverse (x-field),1,0.5,1,ground,0.2 each,0.4,one
+xfield_2q,transverse (x-field),2,0.5,1,ground,0.2 each,"0.4, 0.5",default
+xfield_3q,transverse (x-field),3,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6",three_alt
+xfield_4q,transverse (x-field),4,0.5,1,ground,0.2 each,"0.4, 0.5, 0.6, 0.3",default
+xfield_lowest_two_1q,transverse (x-field),1,0.5,1,lowest two,0.2 each,0.4,one
+xfield_lowest_two_2q,transverse (x-field),2,0.5,1,lowest two,0.2 each,"0.4, 0.5",default
+xfield_lowest_two_3q,transverse (x-field),3,0.5,1,lowest two,0.2 each,"0.4, 0.5, 0.6",three_alt
+xfield_lowest_two_4q,transverse (x-field),4,0.5,1,lowest two,0.2 each,"0.4, 0.5, 0.6, 0.3",default
