@@ -11,6 +11,7 @@ Many problems in physics and computing come down to finding a system's ground st
 ## How Active Cooling Works
 
 ![The four steps of a cooling cycle](figures/active_cooling_diagram.png)
+
 *Diagram taken from [Ball and Cohen (2023)](https://doi.org/10.1016/j.nuclphysa.2023.122708)*
 
 First, we couple the system with the low-energy fridge, allowing energy to flow from the system to the fridge. Then, we decouple the two to measure and reset the fridge to its simple ground state, removing excess energy for good from the overall system-fridge environment. Each cycle can only decrease the energy by a limited amount, so we iterate the cycle.
@@ -76,9 +77,11 @@ We observe that the 50% limit came from an issue with the fridge coupling scheme
 
 - [`report/Active_Cooling_Paper.pdf`](report/Active_Cooling_Paper.pdf): written report on the research
 - [`src/cooling.py`](src/cooling.py): the simulation code used by both notebooks, with function definitions
+- [`requirements.txt`](requirements.txt): required Python packages
 - [`data/cycles.csv`](data/cycles.csv): cycles needed by every trial, with each column as a separate setup. This is saved data from my running different setups, plotted, which was used in [`report/Active_Cooling_Paper.pdf`](report/Active_Cooling_Paper.pdf)
-- [`data/setups.csv`](data/setups.csv): the settings for each setup I used for the data
-- [`src/requirements.txt`](src/requirements.txt): required Python packages
+- [`data/setups.csv`](data/setups.csv): the settings for each setup I used for the data.
+
+**NOTE**: I am not 100% certain on all of the parameters being the exact same as the ones used for the data in this repo, but they should be pretty similar; you may even find better results yourself if you play around and tweak some of the parameters!
 
 ## How to Run
 
